@@ -87,7 +87,7 @@ jobs:
           fetch-depth: 0
 
       - name: Setup local maven cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: ~/.m2/repository
           key: checkstyle-maven-cache-${{ hashFiles('**/pom.xml') }}
@@ -99,7 +99,7 @@ jobs:
           mvn -e --no-transfer-progress clean site -Pno-validations -Dmaven.javadoc.skip=false
 
       - name: Setup local maven cache
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: .ci-temp/checkstyle/target/site
           key: checkstyle-site-cache-${{ github.run_id }}
@@ -117,13 +117,13 @@ jobs:
           repository: checkstyle/checkstyle
 
       - name: Setup local maven cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: ~/.m2/repository
           key: checkstyle-maven-cache-${{ hashFiles('**/pom.xml') }}
 
       - name: Setup local maven cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: .ci-temp/checkstyle/target/site
           key: checkstyle-site-cache-${{ github.run_id }}
